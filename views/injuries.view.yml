@@ -1,0 +1,18 @@
+name: injuries
+description: "Injury check-ins — one row per check-in; the LATEST row per area is its current state. Feeds the app's rule-based rehab protocols (rehab_protocols.dart) and the coach. Pain OUTRANKS numeric programming targets."
+datasource: gsheets
+table: injuries
+entities:
+  - { name: injury_checkin, type: primary, key: id }
+dimensions:
+  - { name: id, type: string, expr: id, description: Unique row identifier (UUID) }
+  - { name: date, type: date, expr: date, description: Check-in day (first row for an area = onset/log date) }
+  - { name: day_of_week, type: string, expr: day_of_week }
+  - { name: area, type: string, expr: area, description: "Where it hurts — one of the fixed areas (selects the rehab protocol)" }
+  - { name: side, type: string, expr: side, description: "left | right | both" }
+  - { name: aggravated_by, type: string, expr: aggravated_by, description: "What provokes it (e.g. heavy squats below parallel, crimping)" }
+  - { name: pain, type: number, expr: pain, description: "Pain 0-10 during/after the aggravating activity (0 = none)" }
+  - { name: status, type: string, expr: status, description: "active | improving | resolved (resolved hides the protocol)" }
+  - { name: notes, type: string, expr: notes, description: Free-form notes }
+measures:
+  - { name: checkin_count, type: count }

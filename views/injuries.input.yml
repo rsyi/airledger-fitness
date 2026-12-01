@@ -1,0 +1,61 @@
+# Injury check-ins (2026-11-30). One row per check-in; the latest row per
+# `area` is its current state. The app maps `area` to a curated, staged
+# rehab protocol (ledger lib/services/rehab_protocols.dart — the option
+# strings below are its keys: edit BOTH together) and picks the stage from
+# `pain` + `status`. Subjective per check-in: never autofilled.
+target: injuries.view.yml
+icon: bandage
+date_field: date
+list_display:
+  title: area
+  subtitle: "${side} · pain ${pain}/10 · ${status}"
+fields:
+  id:
+    editable: false
+  date:
+    widget: date
+    default: today
+    required: true
+  day_of_week:
+    derive:
+      from: date
+      format: weekday_long
+  area:
+    widget: dropdown
+    required: true
+    autofill: false
+    options:
+      - "knee — quad tendon (above kneecap)"
+      - "knee — patellar tendon (below kneecap)"
+      - "elbow — lateral"
+      - "elbow — medial"
+      - "shoulder"
+      - "low back"
+      - "wrist"
+      - "finger/pulley"
+      - "hip"
+      - "other"
+  side:
+    widget: dropdown
+    autofill: false
+    options: [left, right, both]
+  aggravated_by:
+    widget: text
+    autofill: false
+    placeholder: e.g. heavy squats, deep knee bend, crimping
+  pain:
+    widget: number
+    required: true
+    min: 0
+    max: 10
+    placeholder: 0-10 (during / next morning)
+    autofill: false
+  status:
+    widget: dropdown
+    required: true
+    default: active
+    autofill: false
+    options: [active, improving, resolved]
+  notes:
+    widget: longtext
+    autofill: false
